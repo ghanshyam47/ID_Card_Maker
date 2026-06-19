@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane prefWidth="1200.0" prefHeight="700.0" style="-fx-background-color: linear-gradient(to bottom, #0f172a, #1e293b);"
+            xmlns:fx="http://javafx.com/fxml/1">
+    
+    <!-- White card background -->
+    <Rectangle arcHeight="20.0" arcWidth="20.0" fill="WHITE" height="650.0" width="1150.0" 
+               layoutX="25.0" layoutY="25.0" opacity="1.0"/>
+    
+    <!-- Photo section on left -->
+    <ImageView fx:id="idPhoto" fitHeight="280.0" fitWidth="240.0" 
+               layoutX="50.0" layoutY="60.0" preserveRatio="true"
+               style="-fx-border-color: #2563eb; -fx-border-width: 3;"/>
+    
+    <!-- Blue accent bar -->
+    <Rectangle arcHeight="0.0" arcWidth="0.0" fill="#2563eb" height="280.0" width="8.0" 
+               layoutX="310.0" layoutY="60.0"/>
+    
+    <!-- Name field -->
+    <Label fx:id="lblName" layoutX="340.0" layoutY="70.0" text="JANE ELIZABETH SMITH" 
+            style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+    
+    <!-- ID number -->
+    <Label fx:id="lblIdNumber" layoutX="340.0" layoutY="130.0" text="Employee ID: 87654321" 
+            style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+    
+    <!-- Divider -->
+    <Rectangle arcHeight="0.0" arcWidth="0.0" fill="#cbd5e1" height="1.0" width="760.0" 
+               layoutX="340.0" layoutY="170.0"/>
+    
+    <!-- Role/Position -->
+    <Label text="POSITION" layoutX="340.0" layoutY="195.0" 
+            style="-fx-font-size: 11px; -fx-text-fill: #64748b; -fx-font-weight: bold; -fx-letter-spacing: 1;"/>
+    <Label fx:id="lblRole" layoutX="340.0" layoutY="220.0" text="Product Manager" 
+            style="-fx-font-size: 20px; -fx-text-fill: #1e293b;"/>
+    
+    <!-- Department -->
+    <Label text="DEPARTMENT" layoutX="700.0" layoutY="195.0" 
+            style="-fx-font-size: 11px; -fx-text-fill: #64748b; -fx-font-weight: bold; -fx-letter-spacing: 1;"/>
+    <Label fx:id="lblDepartment" layoutX="700.0" layoutY="220.0" text="Product Strategy" 
+            style="-fx-font-size: 20px; -fx-text-fill: #1e293b;"/>
+    
+    <!-- Footer bar -->
+    <Rectangle arcHeight="0.0" arcWidth="0.0" fill="#f1f5f9" height="120.0" width="1150.0" 
+               layoutX="25.0" layoutY="555.0"/>
+    
+    <Label text="Valid ID • www.company.com • Phone: +1 (555) 123-4567" layoutX="50.0" layoutY="575.0" 
+            style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+    <Label text="© 2026 Organization Inc. • All Rights Reserved • CONFIDENTIAL" layoutX="50.0" layoutY="610.0" 
+            style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+
+</AnchorPane>

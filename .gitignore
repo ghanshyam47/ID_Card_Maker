@@ -1,0 +1,9 @@
+target/
+*.class
+*.log
+.vscode/
+.idea/
+*.iml
+.DS_Store
+test_data/output/*
+!test_data/output/README.txt

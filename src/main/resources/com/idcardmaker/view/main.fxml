@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.idcardmaker.controller.MainController"
+            stylesheets="@../css/app.css" prefWidth="1480.0" prefHeight="940.0">
+    <top>
+        <VBox spacing="10" styleClass="toolbar-shell">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="All-in-One ID Card Studio" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Load Bulk Template" onAction="#onLoadBulkTemplate"/>
+                <Button text="Import Excel" onAction="#onImportExcel"/>
+                <Button text="Export Spreadsheet Template" onAction="#onExportTemplate"/>
+                <Button text="Photos Folder" onAction="#onChoosePhotoDirectory"/>
+                <Button text="Bulk Output" onAction="#onChooseOutputDirectory"/>
+                <Button fx:id="batchButton" text="Generate Batch" onAction="#onBatchGenerate" styleClass="primary-button"/>
+                <Button text="Refresh Gallery" onAction="#onRefreshTemplateGallery"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Bulk photo mask:"/>
+                <ComboBox fx:id="photoStyleBox" prefWidth="220"/>
+                <ProgressBar fx:id="progressBar" prefWidth="320" progress="0.0"/>
+                <Label fx:id="statusLabel" text="Ready"/>
+            </HBox>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="12"/>
+                    <ColumnConstraints percentWidth="38"/>
+                    <ColumnConstraints percentWidth="12"/>
+                    <ColumnConstraints percentWidth="38"/>
+                </columnConstraints>
+                <Label text="Bulk Template:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="bulkTemplateLabel" text="Not loaded" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Excel:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <Label fx:id="excelLabel" text="Not loaded" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Photo Dir:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="photoDirLabel" text="Not selected" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Bulk Output:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <Label fx:id="outputDirLabel" text="Not selected" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            </GridPane>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="modeTabs" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Bulk Generation">
+                    <BorderPane>
+                        <left>
+                            <VBox spacing="10" prefWidth="500">
+                             <padding>
+                                 <Insets top="12" right="12" bottom="12" left="12"/>
+                                 </padding>
+                                <Label text="Data Preview" styleClass="section-title"/>
+                                <TableView fx:id="previewTable" prefHeight="640.0" VBox.vgrow="ALWAYS"/>
+                            </VBox>
+                        </left>
+                        <center>
+                            <VBox spacing="8" >
+                                 <padding>
+                                 <Insets top="12" right="12" bottom="12" left="12"/>
+                                 </padding>
+                                <Label text="Runtime Log" styleClass="section-title"/>
+                                <TextArea fx:id="logArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <Tab text="Interactive Template Designer">
+                    <BorderPane>
+                        <left>
+                            <VBox spacing="10" prefWidth="240" styleClass="panel-shell">
+                             <padding>
+                                 <Insets top="12" right="12" bottom="12" left="12"/>
+                                 </padding>
+                                <Label text="Add Layer" styleClass="section-title"/>
+                                <Button text="Rectangle" onAction="#onDesignerAddRectangle" maxWidth="Infinity"/>
+                                <Button text="Circle" onAction="#onDesignerAddCircle" maxWidth="Infinity"/>
+                                <Button text="Line" onAction="#onDesignerAddLine" maxWidth="Infinity"/>
+                                <Button text="Static Text" onAction="#onDesignerAddText" maxWidth="Infinity"/>
+                                <Button text="Logo Slot" onAction="#onDesignerAddLogo" maxWidth="Infinity"/>
+                                <Button text="Data Field" onAction="#onDesignerAddField" maxWidth="Infinity"/>
+                                <Button text="Profile Image Slot" onAction="#onDesignerAddProfileImage" maxWidth="Infinity"/>
+                                <Separator/>
+                                <Label text="Template Gallery" styleClass="section-title"/>
+                                <ListView fx:id="templateGalleryList" prefHeight="300.0" VBox.vgrow="ALWAYS"/>
+                                <Button text="Load Selected Template" onAction="#onLoadSelectedTemplate" maxWidth="Infinity"/>
+                                <Button text="Save Template JSON" onAction="#onSaveTemplateJson" maxWidth="Infinity" styleClass="primary-button"/>
+                                <Button text="Delete Selected Layer" onAction="#onDeleteSelectedDesignerLayer" maxWidth="Infinity"/>
+                            </VBox>
+                        </left>
+                        <center>
+                            <StackPane fx:id="designerHost" styleClass="canvas-shell"/>
+                             <padding>
+                                 <Insets top="12" right="12" bottom="12" left="12"/>
+                                 </padding>
+                        </center>
+                        <right>
+                            <ScrollPane fitToWidth="true" prefWidth="350.0">
+                                <content>
+                                    <VBox spacing="10" prefWidth="330.0">
+                                        <padding>
+                                 <Insets top="12" right="12" bottom="12" left="12"/>
+                                 </padding>
+                                        <Label text="Selected Layer Properties" styleClass="section-title"/>
+                                        <GridPane hgap="8" vgap="8">
+                                            <columnConstraints>
+                                                <ColumnConstraints percentWidth="42"/>
+                                                <ColumnConstraints percentWidth="58"/>
+                                            </columnConstraints>
+                                            <Label text="Type" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                            <Label fx:id="selectedTypeLabel" text="None" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                            <Label text="X" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerXField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                            <Label text="Y" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerYField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                            <Label text="Width" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerWidthField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                            <Label text="Height" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerHeightField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                            <Label text="Text" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerTextField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                            <Label text="Binding" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerBindingField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                                            <Label text="Font" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerFontField" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                                            <Label text="Font Size" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerFontSizeField" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                                            <Label text="Text Color" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                                            <ColorPicker fx:id="designerTextColorPicker" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+                                            <Label text="Fill Color" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                                            <ColorPicker fx:id="designerFillColorPicker" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+                                            <Label text="Stroke Color" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+                                            <ColorPicker fx:id="designerStrokeColorPicker" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+                                            <Label text="Stroke Width" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerStrokeWidthField" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+                                            <Label text="Rotate" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerRotateField" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+                                            <Label text="Canvas W" GridPane.rowIndex="14" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerCanvasWidthField" GridPane.rowIndex="14" GridPane.columnIndex="1"/>
+                                            <Label text="Canvas H" GridPane.rowIndex="15" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="designerCanvasHeightField" GridPane.rowIndex="15" GridPane.columnIndex="1"/>
+                                            <Label text="Background" GridPane.rowIndex="16" GridPane.columnIndex="0"/>
+                                            <ColorPicker fx:id="designerBackgroundColorPicker" GridPane.rowIndex="16" GridPane.columnIndex="1"/>
+                                        </GridPane>
+                                        <HBox spacing="8">
+                                            <CheckBox fx:id="designerBoldBox" text="Bold"/>
+                                            <CheckBox fx:id="designerItalicBox" text="Italic"/>
+                                        </HBox>
+                                        <Button text="Apply Property Changes" onAction="#onApplyDesignerProperties" maxWidth="Infinity"/>
+                                    </VBox>
+                                </content>
+                            </ScrollPane>
+                        </right>
+                    </BorderPane>
+                </Tab>
+
+                <Tab text="Single Card Manual Mode">
+                    <BorderPane>
+                        <left>
+                            <ScrollPane fitToWidth="true" prefWidth="320.0">
+                                <content>
+                                    <VBox spacing="10" prefWidth="300.0">
+                                     <padding>
+                                 <Insets top="12" right="12" bottom="12" left="12"/>
+                                 </padding>
+                                        <Label text="Manual Entry" styleClass="section-title"/>
+                                        <GridPane hgap="8" vgap="8">
+                                            <columnConstraints>
+                                                <ColumnConstraints percentWidth="38"/>
+                                                <ColumnConstraints percentWidth="62"/>
+                                            </columnConstraints>
+                                            <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="manualNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                            <Label text="Age" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="manualAgeField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                            <Label text="DOB" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="manualDobField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                            <Label text="Address" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="manualAddressField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                            <Label text="Contact" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="manualContactField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                            <Label text="Blood Group" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="manualBloodGroupField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                            <Label text="Employee ID" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="manualEmployeeIdField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                                            <Label text="Photo" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                                            <Button text="Upload Photo" onAction="#onUploadSinglePhoto" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                                        </GridPane>
+                                        <HBox spacing="8">
+                                            <Button text="Crop / Edit" onAction="#onCropSinglePhoto"/>
+                                            <Button text="Reset Photo" onAction="#onResetSinglePhoto"/>
+                                        </HBox>
+                                        <Button text="Save / Export Card" onAction="#onExportSingleCard" styleClass="primary-button" maxWidth="Infinity"/>
+                                    </VBox>
+                                </content>
+                            </ScrollPane>
+                        </left>
+                        <center>
+                            <StackPane fx:id="singlePreviewHost" styleClass="canvas-shell"/>
+                             <padding>
+                                 <Insets top="12" right="12" bottom="12" left="12"/>
+                                 </padding>
+                        </center>
+                        <right>
+                            <VBox spacing="10" prefWidth="260.0"> 
+                             <padding>
+                                 <Insets top="12" right="12" bottom="12" left="12"/>
+                                 </padding>
+                                <Label text="Current Card Preview" styleClass="section-title"/>
+                                <ImageView fx:id="manualPhotoPreview" fitWidth="220" fitHeight="220" preserveRatio="true"/>
+                                <Separator/>
+                                <Label text="Single-card status" styleClass="section-title"/>
+                                <Label fx:id="singleStatusLabel" text="No template loaded" wrapText="true"/>
+                            </VBox>
+                        </right>
+                    </BorderPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

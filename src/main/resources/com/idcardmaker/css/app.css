@@ -1,0 +1,59 @@
+.screen-root {
+  -fx-background-color: linear-gradient(to bottom right, #0f172a, #1d4ed8);
+}
+
+.title-label {
+  -fx-font-size: 24px;
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+}
+
+.subtitle-label {
+  -fx-text-fill: #dbeafe;
+  -fx-font-size: 13px;
+}
+
+.toolbar-shell {
+  -fx-padding: 12;
+  -fx-background-color: #f8fafc;
+  -fx-border-color: #cbd5e1;
+  -fx-border-width: 0 0 1 0;
+}
+
+.panel-shell {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #dbe4f0;
+  -fx-border-radius: 12;
+  -fx-background-radius: 12;
+}
+
+.canvas-shell {
+  -fx-background-color: #eef2ff;
+  -fx-border-color: #c7d2fe;
+  -fx-border-radius: 16;
+  -fx-background-radius: 16;
+}
+
+.list-cell:filled:selected {
+  -fx-background-color: #dbeafe;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+  -fx-background-color: #f8fafc;
+}
+
+.tab-pane .tab {
+  -fx-background-insets: 0 0 -1 0;
+}
+
+.section-title {
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #0f172a;
+}
+
+.primary-button {
+  -fx-background-color: #2563eb;
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+}

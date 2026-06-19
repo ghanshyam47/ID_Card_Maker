@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" prefWidth="1000.0" prefHeight="700.0"
+             style="-fx-background-color: #f8fafc; -fx-border-color: #334155; -fx-border-width: 1;">
+    <children>
+        <Label fx:id="lblBackHeader" layoutX="80.0" layoutY="70.0" text="BACK SIDE"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+        <Label fx:id="lblBackNotes" layoutX="80.0" layoutY="140.0" text="Terms, notes, QR instructions, or emergency contact data go here."
+               style="-fx-font-size: 18px; -fx-text-fill: #334155;" wrapText="true" prefWidth="840.0"/>
+        <ImageView fx:id="idPhoto" fitHeight="150.0" fitWidth="150.0" layoutX="800.0" layoutY="470.0" preserveRatio="true"/>
+    </children>
+</AnchorPane>
